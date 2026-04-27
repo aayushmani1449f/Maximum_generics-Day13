@@ -7,6 +7,10 @@ public class MaximumFinderTest {
         testFloatMaxAtFirstPosition();
         testFloatMaxAtSecondPosition();
         testFloatMaxAtThirdPosition();
+
+        testStringMaxAtFirstPosition();
+        testStringMaxAtSecondPosition();
+        testStringMaxAtThirdPosition();
     }
 
     private static void testIntegerMaxAtFirstPosition() {
@@ -47,6 +51,27 @@ public class MaximumFinderTest {
     private static void testFloatMaxAtThirdPosition() {
         Float result = MaximumFinder.testMaximum(2.1f, 5.2f, 10.5f);
         if (!result.equals(10.5f)) {
+            throw new RuntimeException("Test failed");
+        }
+    }
+
+    private static void testStringMaxAtFirstPosition() {
+        String result = MaximumFinder.testMaximum("Peach", "Banana", "Apple");
+        if (!result.equals("Peach")) {
+            throw new RuntimeException("Test failed");
+        }
+    }
+
+    private static void testStringMaxAtSecondPosition() {
+        String result = MaximumFinder.testMaximum("Banana", "Peach", "Apple");
+        if (!result.equals("Peach")) {
+            throw new RuntimeException("Test failed");
+        }
+    }
+
+    private static void testStringMaxAtThirdPosition() {
+        String result = MaximumFinder.testMaximum("Apple", "Banana", "Peach");
+        if (!result.equals("Peach")) {
             throw new RuntimeException("Test failed");
         }
     }
