@@ -15,6 +15,13 @@ public class MaximumFinder<T extends Comparable<T>> {
     @SafeVarargs
     public static <T extends Comparable<T>> T testMaximum(T... elements) {
         Arrays.sort(elements);
-        return elements[elements.length - 1];
+        T max = elements[elements.length - 1];
+        printMax(elements, max);
+        return max;
+    }
+
+    @SafeVarargs
+    public static <T> void printMax(T[] elements, T max) {
+        System.out.println("Max is " + max);
     }
 }
