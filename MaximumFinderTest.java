@@ -13,6 +13,7 @@ public class MaximumFinderTest {
         testStringMaxAtThirdPosition();
 
         testGenericClass();
+        testMultipleParams();
     }
 
     private static void testIntegerMaxAtFirstPosition() {
@@ -92,6 +93,18 @@ public class MaximumFinderTest {
         MaximumFinder<String> stringFinder = new MaximumFinder<>("Apple", "Banana", "Peach");
         if (!stringFinder.testMaximum().equals("Peach")) {
             throw new RuntimeException("Test failed for Generic Class String");
+        }
+    }
+
+    private static void testMultipleParams() {
+        Integer result1 = MaximumFinder.testMaximum(10, 5, 2, 8, 12, 1);
+        if (!result1.equals(12)) {
+            throw new RuntimeException("Test failed for multiple parameters");
+        }
+
+        MaximumFinder<Float> floatFinder = new MaximumFinder<>(5.2f, 10.5f, 2.1f, 18.9f, 0.5f);
+        if (!floatFinder.testMaximum().equals(18.9f)) {
+            throw new RuntimeException("Test failed for multiple parameters with Generic Class");
         }
     }
 }
