@@ -20,7 +20,6 @@ public class MaximumFinder<T extends Comparable<T>> {
         return max;
     }
 
-    @SafeVarargs
     public static <T> void printMax(T[] elements, T max) {
         System.out.println("Max is " + max);
     }
