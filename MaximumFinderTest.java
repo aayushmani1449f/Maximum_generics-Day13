@@ -11,6 +11,8 @@ public class MaximumFinderTest {
         testStringMaxAtFirstPosition();
         testStringMaxAtSecondPosition();
         testStringMaxAtThirdPosition();
+
+        testGenericClass();
     }
 
     private static void testIntegerMaxAtFirstPosition() {
@@ -73,6 +75,23 @@ public class MaximumFinderTest {
         String result = MaximumFinder.testMaximum("Apple", "Banana", "Peach");
         if (!result.equals("Peach")) {
             throw new RuntimeException("Test failed");
+        }
+    }
+
+    private static void testGenericClass() {
+        MaximumFinder<Integer> intFinder = new MaximumFinder<>(10, 5, 2);
+        if (!intFinder.testMaximum().equals(10)) {
+            throw new RuntimeException("Test failed for Generic Class Integer");
+        }
+
+        MaximumFinder<Float> floatFinder = new MaximumFinder<>(5.2f, 10.5f, 2.1f);
+        if (!floatFinder.testMaximum().equals(10.5f)) {
+            throw new RuntimeException("Test failed for Generic Class Float");
+        }
+
+        MaximumFinder<String> stringFinder = new MaximumFinder<>("Apple", "Banana", "Peach");
+        if (!stringFinder.testMaximum().equals("Peach")) {
+            throw new RuntimeException("Test failed for Generic Class String");
         }
     }
 }
